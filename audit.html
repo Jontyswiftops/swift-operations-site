@@ -56,8 +56,9 @@
       </div>
       <div class="field-row">
         <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-        <label>Phone<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+        <label>Phone<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
       </div>
+      <label>When is a good time to call you?<input name="call_time" maxlength="120" placeholder="For example: weekdays after 3pm"></label>
       <label>What does your business do?
         <select name="industry" required>
           <option value="" disabled selected>Select your industry</option>
@@ -94,7 +95,7 @@
     <div class="success" id="successMsg">
       <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h2>Thanks, we are on it</h2>
-      <p class="lead">We have your details and will be in touch shortly.</p>
+      <p class="lead">We have your details and will give you a call.</p>
       <p style="margin-top:20px"><a class="btn" href="/">Back to the site</a></p>
     </div>
   </div>
@@ -107,7 +108,7 @@
 <script src="/site.js"></script>
 <script>
 (function () {
-  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwmiGGJNYfEtgkO6bHTvfnf67Ue00KdFQwb51pvhG5bE6_pGBkCHP06xRxA__cS6Wft/exec';
+  var FORM_URL = 'https://swiftops-engine.swiftops.workers.dev/api/in/26cf08b45e5b39638a56dc7e'; // the Swift Operations lead desk
   var form = document.getElementById('auditForm'), btn = document.getElementById('submitBtn');
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -118,10 +119,12 @@
     if (!ok) return;
     btn.disabled = true; btn.textContent = 'Sending...';
     var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20);
-    var data = { action: 'lead', source: src || 'website' };
-    ['name', 'business', 'email', 'phone', 'industry', 'description', 'timing', 'hp'].forEach(function (k) { var el = form.querySelector('[name="' + k + '"]'); data[k] = el ? el.value : ''; });
+    var v = function (k) { var el = form.querySelector('[name="' + k + '"]'); return el ? el.value.trim() : ''; };
+    var data = { name: v('name'), email: v('email'), phone: v('phone'), message: v('description'), call_time: v('call_time'), source: src || 'Website form', website: v('hp'), 'Business': v('business'), 'Industry': v('industry'), 'Wants it sorted': v('timing') };
+    document.getElementById('err').hidden = true;
     try {
-      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) });
+      var r = await fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error('not sent');
       form.style.display = 'none';
       document.getElementById('successMsg').classList.add('show');
       window.scrollTo({ top: 0, behavior: 'smooth' });
