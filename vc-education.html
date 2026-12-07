@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Website and logo for VC Education students | Swift Operations</title>
-<meta name="description" content="For VC Education students starting a business. A logo and a one-page website to get you going.">
+<title>VC Education students | Swift Operations</title>
+<meta name="description" content="For VC Education students starting a business. Tell us about it and we will give you a call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +15,6 @@
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
   @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
   .hint { font-size: 13px; color: var(--text-dim); margin-top: -6px; margin-bottom: 14px; }
-  .gets { margin-bottom: 18px; }
-  .gets h2 { font-size: 20px; margin-bottom: 4px; }
-  .checks { margin: 6px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
-  @media (max-width: 600px) { .checks { grid-template-columns: 1fr; } }
-  .checks label { display: flex; align-items: center; gap: 9px; margin: 0; font-weight: 400; font-size: 14.5px; }
-  .checks input { width: 18px; height: 18px; margin: 0; padding: 0; flex: none; }
-  .group-label { font-size: 13.5px; font-weight: 500; color: var(--text); }
   .success { display: none; text-align: center; padding: 30px 10px; }
   .success.show { display: block; }
   .success .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--accent-dim); border: 2px solid var(--accent); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
@@ -44,16 +37,6 @@
 </div></header>
 
 <section class="tight"><div class="wrap form-wrap">
-  <div class="card gets">
-    <h2>What you get</h2>
-    <ul>
-      <li>A logo for your business</li>
-      <li>A one-page website that says what you do, where you work and how to reach you</li>
-      <li>Two weeks of free changes after we hand it over</li>
-    </ul>
-    <p style="margin-top:12px">Everything you need to get going, for the price Vince gave you.</p>
-  </div>
-
   <div class="card">
     <form id="vcForm" novalidate>
       <div class="field-row">
@@ -62,21 +45,9 @@
       </div>
       <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
       <label>When is a good time to call you?<input name="call_time" maxlength="120" placeholder="For example: weekdays after 3pm"></label>
-      <label>Business name<input name="business" maxlength="120" autocomplete="organization" placeholder="Leave blank if you have not picked one yet"></label>
-      <div class="field-row">
-        <label>What work will the business do?<input name="trade" required maxlength="120" placeholder="For example: carpentry, concreting"></label>
-        <label>Where will you work?<input name="area" maxlength="120" placeholder="Town or region"></label>
-      </div>
-      <div class="group-label">What do you already have? Tick any that apply.</div>
-      <div class="checks">
-        <label><input type="checkbox" name="has" value="Business name registered">Business name registered</label>
-        <label><input type="checkbox" name="has" value="ABN">ABN</label>
-        <label><input type="checkbox" name="has" value="Logo">Logo</label>
-        <label><input type="checkbox" name="has" value="Web address">Web address (domain name)</label>
-        <label><input type="checkbox" name="has" value="Facebook or Instagram page">Facebook or Instagram page</label>
-      </div>
+      <label>What business are you starting?<input name="trade" required maxlength="160" placeholder="For example: carpentry, concreting"></label>
       <label>Anything else we should know?
-        <textarea name="notes" rows="5" maxlength="3000" placeholder="Colours or styles you like, websites you like the look of, when you want to be up and running."></textarea>
+        <textarea name="notes" rows="4" maxlength="3000" placeholder="Optional"></textarea>
       </label>
       <label class="hp" aria-hidden="true">Website<input name="hp" tabindex="-1" autocomplete="off"></label>
       <button class="btn primary" type="submit" id="submitBtn" style="width:100%;margin-top:6px">Send it through</button>
@@ -111,14 +82,12 @@
     if (!ok) return;
     btn.disabled = true; btn.textContent = 'Sending...';
     var v = function (k) { var el = form.querySelector('[name="' + k + '"]'); return el ? el.value.trim() : ''; };
-    var has = [].slice.call(form.querySelectorAll('[name="has"]:checked')).map(function (el) { return el.value; }).join(', ');
-    var data = { name: v('name'), email: v('email'), phone: v('phone'), call_time: v('call_time'), topic: 'Website and logo for a new business', message: v('notes'), source: 'VC Education form', ref: REF, website: v('hp'), 'Business': v('business') || 'Not picked yet', 'Work they do': v('trade'), 'Works in': v('area'), 'Already has': has || 'Nothing yet' };
+    var data = { name: v('name'), email: v('email'), phone: v('phone'), call_time: v('call_time'), topic: 'Website and logo for a new business', message: v('notes'), source: 'VC Education form', ref: REF, website: v('hp'), 'Business they are starting': v('trade') };
     document.getElementById('err').hidden = true;
     try {
       var r = await fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error('not sent');
       form.style.display = 'none';
-      document.querySelector('.gets').style.display = 'none';
       document.getElementById('successMsg').classList.add('show');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
