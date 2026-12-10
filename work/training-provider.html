@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training provider case study | Swift Operations</title>
+<meta name="description" content="How we built a training provider one place for every course enquiry: a form they can text to anyone, emails that send themselves, and a dashboard that tracks each enquiry through to enrolment.">
+<link rel="canonical" href="https://www.swiftoperations.com.au/work/training-provider">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swift Operations">
+<meta property="og:title" content="Training provider case study | Swift Operations">
+<meta property="og:description" content="How we built a training provider one place for every course enquiry: a form they can text to anyone, emails that send themselves, and a dashboard that tracks each enquiry through to enrolment.">
+<meta property="og:url" content="https://www.swiftoperations.com.au/work/training-provider">
+<meta property="og:image" content="https://www.swiftoperations.com.au/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swift Operations: business systems built for Australian businesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.swiftoperations.com.au/brand/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261024a">
+<style>
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 30px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .facts div { padding: 16px 18px; border-right: 1px solid var(--border); }
+  .facts div:last-child { border-right: none; }
+  .facts b { display: block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; font-weight: 700; }
+  .facts span { font-size: 15px; color: var(--text); }
+  @media (max-width: 800px) { .facts { grid-template-columns: 1fr 1fr; } .facts div:nth-child(2) { border-right: none; } .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--border); } }
+  .shot { margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .shot .bar { display: flex; gap: 6px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-alt); font-size: 12px; color: var(--text-dim); }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); display: inline-block; }
+  .shot .bar span { margin-left: 8px; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--text-dim); border-top: 1px solid var(--border); }
+  .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; margin-top: 24px; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .steps h3 { margin: 4px 0 4px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--text-muted); font-size: 15px; }
+  .ticks { list-style: none; margin: 14px 0 0; padding: 0; }
+  .ticks li { position: relative; padding-left: 26px; margin: 9px 0; color: var(--text); font-size: 15px; }
+  .ticks li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .card h3 { margin-top: 0; }
+  .quote { margin: 0 auto; max-width: 820px; text-align: center; }
+  .quote p { font-family: 'Fraunces', Georgia, serif; font-size: 25px; line-height: 1.45; color: var(--text); margin: 0; }
+  .quote cite { display: block; margin-top: 18px; font-style: normal; font-size: 14px; color: var(--text-dim); }
+  .quote cite b { color: var(--text); font-weight: 600; }
+  @media (max-width: 760px) { .quote p { font-size: 20px; } }
+  .shot.narrow { max-width: 380px; margin-inline: auto; }
+  .eg { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-right: 8px; }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+  <a class="logo" href="/"><svg class="logo-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F2A37"/><path d="M20 14 L44 32 L20 50" fill="none" stroke="#B7791F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swift <span>Operations</span></a>
+  <button class="nav-toggle" aria-label="Menu">Menu</button>
+  <div class="nav-links">
+    <a href="/">Home</a><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a>
+    <a class="btn primary small" href="/audit">Book a free consultation</a>
+  </div>
+</div></nav>
+
+<header class="hero" style="padding-bottom:48px"><div class="wrap">
+  <div class="eyebrow">Our work · Case study</div>
+  <h1>A training provider: every course enquiry answered, tracked and followed up</h1>
+  <p class="lead">This training provider takes most of its course enquiries over the phone, and was keeping track of them in a spreadsheet. We built an enquiry form the team can send to anyone, emails that go out the moment it is filled in, and one dashboard where every enquiry is worked through to enrolment.</p>
+  <p class="lead" style="margin-top:14px">We have kept the client's name out of this one. The screens below show a made-up business and made-up people.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="/audit">Talk to us about your business</a>
+  </div>
+  <div class="facts">
+    <div><b>Client</b><span>Name withheld</span></div>
+    <div><b>Industry</b><span>Training and education</span></div>
+    <div><b>Before</b><span>Enquiries in a spreadsheet</span></div>
+    <div><b>Built</b><span>From scratch, fully custom</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <figure class="shot">
+    <div class="bar"><i></i><i></i><i></i><span>Enquiry dashboard</span></div>
+    <img src="/work/img/training-dashboard.jpg" width="1280" height="860" alt="An example enquiry dashboard showing enquiries, enrolments, how people heard about the business and enquiries by course">
+    <figcaption><span class="eg">Example screen</span>The overview: enquiries, enrolments, who needs a follow-up, where people heard about the business and which courses they asked about. The business and the figures are made up.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">What we built</div>
+  <h2>Four parts, working as one system</h2>
+  <div class="grid grid-2" style="margin-top:24px">
+    <div class="card"><span class="num">01</span><h3>An enquiry form they can send to anyone</h3><p>When someone rings about a course, the team texts them a link. The form takes about two minutes and asks which courses, how they want to study, where they are based and how they heard about the business.</p></div>
+    <div class="card"><span class="num">02</span><h3>Emails that send themselves</h3><p>The moment the form is filled in, the person gets an introduction email from the business, and the team gets the new enquiry in their inbox. Replying to it writes straight back to the person.</p></div>
+    <div class="card"><span class="num">03</span><h3>One place to work every enquiry</h3><p>A list and a board of every enquiry, with its status and its next follow-up date. Log a call, send a ready-written email or add a note, and it is all kept in that person's history.</p></div>
+    <div class="card"><span class="num">04</span><h3>Numbers that answer real questions</h3><p>Where enquiries come from, which courses people ask about, how many go on to enrol, and how this month compares with the last. Worked out live, with nothing to add up by hand.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">For the person enquiring</div>
+  <h2>Three steps, no waiting around</h2>
+  <div class="split">
+    <ol class="steps">
+      <li><h3>Get the link by text</h3><p>They ring about a course, and the form link arrives on their phone by text.</p></li>
+      <li><h3>Fill in a short form</h3><p>Two minutes on their phone. They tick the courses they are interested in and say how they would like to study.</p></li>
+      <li><h3>Hear back straight away</h3><p>An introduction email lands as soon as they press send, day or night. The team follows up with a call, already knowing what they are after.</p></li>
+    </ol>
+    <figure class="shot narrow" style="max-width:440px">
+      <div class="bar"><i></i><i></i><i></i><span>One enquiry</span></div>
+      <img src="/work/img/training-history.jpg" width="540" height="1200" alt="An example enquiry with its details and a history of emails, calls and status changes" loading="lazy">
+      <figcaption><span class="eg">Example screen</span>One enquiry and its history. The person is made up.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="split" style="margin-top:0">
+    <div>
+      <div class="eyebrow">For the team</div>
+      <h2>Nothing slips through</h2>
+      <ul class="ticks">
+        <li>Every enquiry in one place, on a phone or a laptop.</li>
+        <li>A list of who needs a follow-up today, so no one is forgotten.</li>
+        <li>Status changed in one click, from new enquiry through to enrolled.</li>
+        <li>Ready-written emails for the common replies, sent from the business's own address.</li>
+        <li>A full history for each person: every email, call and note.</li>
+        <li>Referral links for partners, so the business can see who sent each enquiry and how many enrolled.</li>
+        <li>Logins for the people who need one, and an export whenever they want a copy.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How it is built</h3>
+      <p>It was built from scratch around how this business already takes enquiries, not adapted from an off-the-shelf product.</p>
+      <p style="margin-top:12px">It runs in the business's own accounts and sends from its own email address. The enquiries belong to them.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <figure class="shot">
+    <div class="bar"><i></i><i></i><i></i><span>Enquiry list</span></div>
+    <img src="/work/img/training-enquiries.jpg" width="1280" height="860" alt="An example list of course enquiries with their course, status and next follow-up date" loading="lazy">
+    <figcaption><span class="eg">Example screen</span>Every enquiry with its course, status and next follow-up. The names and contact details are made up, and the client's branding has been removed.</figcaption>
+  </figure>
+</div></section>
+
+<section class="tight band"><div class="wrap" style="text-align:center">
+  <h2>Could this work for your business?</h2>
+  <p class="lead" style="max-width:680px;margin-inline:auto">Every business is different, so we never sell a template. In a free consultation we look at how you run things and tell you what we would build, and what it would cost as a fixed price.</p>
+  <p style="margin-top:22px"><a class="btn primary" href="/audit">Book a free consultation</a></p>
+</div></section>
+
+<footer><div class="wrap foot-inner">
+  <div><strong style="color:var(--white)">Swift Operations</strong><br>ABN 65 805 531 455<br><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></div>
+  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
+</div></footer>
+<script src="/site.js"></script>
+</body>
+</html>
