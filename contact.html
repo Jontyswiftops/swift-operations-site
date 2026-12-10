@@ -45,7 +45,7 @@
       <label>Business name<input name="business" maxlength="120" autocomplete="organization"></label>
       <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
       <label>Phone<input name="phone" maxlength="30" autocomplete="tel"></label>
-      <label>Best time to call you (optional)<input name="call_time" maxlength="120" placeholder="For example: weekdays after 3pm"></label>
+      <label>Best time to call you (optional)<select name="call_time"><option value="">No preference</option><option value="Morning">Morning (8am to 12pm)</option><option value="Afternoon">Afternoon (12pm to 5pm)</option><option value="After 5pm">After 5pm</option><option value="Anytime">Anytime</option></select></label>
       <label>What do you need help with?<textarea name="description" rows="5" required maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="hp" tabindex="-1" autocomplete="off"></label>
       <button class="btn primary" type="submit" id="sendBtn">Send message</button>

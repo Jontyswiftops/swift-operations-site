@@ -44,7 +44,7 @@
         <label>Mobile<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
       </div>
       <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-      <label>When is a good time to call you?<input name="call_time" maxlength="120" placeholder="For example: weekdays after 3pm"></label>
+      <label>When is a good time to call you?<select name="call_time"><option value="Anytime">Anytime</option><option value="Morning">Morning (8am to 12pm)</option><option value="Afternoon">Afternoon (12pm to 5pm)</option><option value="After 5pm">After 5pm</option></select></label>
       <label>What business are you starting?<input name="trade" required maxlength="160" placeholder="For example: carpentry, concreting"></label>
       <label>Anything else we should know?
         <textarea name="notes" rows="4" maxlength="3000" placeholder="Optional"></textarea>
