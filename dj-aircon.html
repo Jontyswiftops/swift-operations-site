@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referred by DJ Airconditioning | Swift Operations</title>
+<meta name="description" content="Donte and Jack from DJ Airconditioning sent you our way. Tell us about your business and we will give you a call.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261024a">
+<style>
+  .form-wrap { max-width: 640px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+  .hint { font-size: 13px; color: var(--text-dim); margin-top: -6px; margin-bottom: 14px; }
+  .success { display: none; text-align: center; padding: 30px 10px; }
+  .success.show { display: block; }
+  .success .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--accent-dim); border: 2px solid var(--accent); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
+  .success .tick svg { width: 26px; height: 26px; stroke: var(--accent); stroke-width: 3; fill: none; }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+  <a class="logo" href="/"><svg class="logo-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F2A37"/><path d="M20 14 L44 32 L20 50" fill="none" stroke="#B7791F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swift <span>Operations</span></a>
+  <button class="nav-toggle" aria-label="Menu">Menu</button>
+  <div class="nav-links">
+    <a href="/">Home</a><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" style="padding-bottom:20px"><div class="wrap form-wrap">
+  <div class="eyebrow">Referred by DJ Airconditioning</div>
+  <h1>Let&#39;s get your business sorted online</h1>
+  <p class="lead">Donte and Jack from DJ Airconditioning have sent you our way. Tell us a bit about your business and what you are after, and we will give you a call.</p>
+</div></header>
+
+<section class="tight"><div class="wrap form-wrap">
+  <div class="card">
+    <form id="refForm" novalidate>
+      <div class="field-row">
+        <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>Mobile<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
+      </div>
+      <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label>When is a good time to call you?<select name="call_time"><option value="Anytime">Anytime</option><option value="Morning">Morning (8am to 12pm)</option><option value="Afternoon">Afternoon (12pm to 5pm)</option><option value="After 5pm">After 5pm</option></select></label>
+      <label>What does your business do?<input name="trade" required maxlength="160" placeholder="For example: plumbing, landscaping, a cafe"></label>
+      <label>What are you after?<select name="after"><option value="A new website">A new website</option><option value="Changes to my current website">Changes to my current website</option><option value="Not sure yet">Not sure yet, let&#39;s chat</option></select></label>
+      <label>Anything else we should know?
+        <textarea name="notes" rows="4" maxlength="3000" placeholder="Optional"></textarea>
+      </label>
+      <label class="hp" aria-hidden="true">Website<input name="hp" tabindex="-1" autocomplete="off"></label>
+      <button class="btn primary" type="submit" id="submitBtn" style="width:100%;margin-top:6px">Send it through</button>
+      <div class="notice" id="err" hidden style="border-color:#F87171">Something went wrong. Email us at <a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a> and we will sort it.</div>
+      <p class="hint" style="margin-top:14px">Your details are only used to reply to you. <a href="/privacy">Privacy policy</a>.</p>
+    </form>
+    <div class="success" id="successMsg">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2>Thanks, we are on it</h2>
+      <p class="lead">We have your details and will give you a call.</p>
+      <p style="margin-top:20px"><a class="btn" href="/">See our work</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot-inner">
+  <div><strong style="color:var(--white)">Swift Operations</strong><br>ABN 65 805 531 455<br><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></div>
+  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a></div>
+</div></footer>
+<script src="/site.js"></script>
+<script>
+(function () {
+  var FORM_URL = 'https://swiftops-engine.swiftops.workers.dev/api/in/26cf08b45e5b39638a56dc7e'; // the Swift Operations lead desk
+  var REF = 'djaircon'; // tags every enquiry from this page as referred by Donte and Jack at DJ Airconditioning
+  var form = document.getElementById('refForm'), btn = document.getElementById('submitBtn');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var required = form.querySelectorAll('[required]'), ok = true;
+    required.forEach(function (el) { if (!el.value.trim()) { ok = false; el.style.borderColor = '#F87171'; } else el.style.borderColor = ''; });
+    var email = form.querySelector('[name="email"]');
+    if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { ok = false; email.style.borderColor = '#F87171'; }
+    if (!ok) return;
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var v = function (k) { var el = form.querySelector('[name="' + k + '"]'); return el ? el.value.trim() : ''; };
+    var data = { name: v('name'), email: v('email'), phone: v('phone'), call_time: v('call_time'), topic: v('after'), message: v('notes'), source: 'DJ Airconditioning referral form', ref: REF, website: v('hp'), 'What their business does': v('trade') };
+    document.getElementById('err').hidden = true;
+    try {
+      var r = await fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error('not sent');
+      form.style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      document.getElementById('err').hidden = false; btn.disabled = false; btn.textContent = 'Send it through';
+    }
+  });
+})();
+</script>
+</body>
+</html>
