@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VC Education students | Swift Operations</title>
-<meta name="description" content="For VC Education students starting a business. Tell us about it and we will give you a call.">
+<title>Referred by VC Education | Swift Operations</title>
+<meta name="description" content="Referred by Vince at VC Education. Tell us about your business and we will give you a call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,9 +31,9 @@
 </div></nav>
 
 <header class="hero" style="padding-bottom:20px"><div class="wrap form-wrap">
-  <div class="eyebrow">For VC Education students</div>
-  <h1>Get your new business online</h1>
-  <p class="lead">Vince has sent you our way. Tell us a bit about the business you are starting and we will give you a call to get it under way.</p>
+  <div class="eyebrow">Referred by VC Education</div>
+  <h1>Let&#39;s get your business sorted</h1>
+  <p class="lead">Vince has sent you our way. Tell us a bit about your business and what you are after, and we will give you a call.</p>
 </div></header>
 
 <section class="tight"><div class="wrap form-wrap">
@@ -45,7 +45,8 @@
       </div>
       <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
       <label>When is a good time to call you?<select name="call_time"><option value="Anytime">Anytime</option><option value="Morning">Morning (8am to 12pm)</option><option value="Afternoon">Afternoon (12pm to 5pm)</option><option value="After 5pm">After 5pm</option></select></label>
-      <label>What business are you starting?<input name="trade" required maxlength="160" placeholder="For example: carpentry, concreting"></label>
+      <label>What does your business do?<input name="trade" required maxlength="160" placeholder="For example: carpentry, concreting, landscaping"></label>
+      <label>What are you after?<select name="after"><option value="Not sure yet">Not sure yet, let&#39;s chat</option><option value="A website and logo for a new business">A website and logo for a new business</option><option value="A new website">A new website</option><option value="Changes to my current website">Changes to my current website</option><option value="Online bookings, quotes or payments">Online bookings, quotes or payments</option><option value="Keeping on top of enquiries">Keeping on top of enquiries</option><option value="Less admin and paperwork">Less admin and paperwork</option><option value="Something else">Something else</option></select></label>
       <label>Anything else we should know?
         <textarea name="notes" rows="4" maxlength="3000" placeholder="Optional"></textarea>
       </label>
@@ -82,7 +83,7 @@
     if (!ok) return;
     btn.disabled = true; btn.textContent = 'Sending...';
     var v = function (k) { var el = form.querySelector('[name="' + k + '"]'); return el ? el.value.trim() : ''; };
-    var data = { name: v('name'), email: v('email'), phone: v('phone'), call_time: v('call_time'), topic: 'Website and logo for a new business', message: v('notes'), source: 'VC Education form', ref: REF, website: v('hp'), 'Business they are starting': v('trade') };
+    var data = { name: v('name'), email: v('email'), phone: v('phone'), call_time: v('call_time'), topic: v('after'), message: v('notes'), source: 'VC Education form', ref: REF, website: v('hp'), 'What their business does': v('trade') };
     document.getElementById('err').hidden = true;
     try {
       var r = await fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
