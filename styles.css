@@ -161,3 +161,17 @@ footer { background: #1F2A37; }
 .phone img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; border-radius: 20px; }
 .devices-caption { position: absolute; left: 0; bottom: 0; font-size: 13px; color: var(--text-dim); }
 @media (max-width: 900px) { .hero-devices { padding-right: 22px; } .phone { width: 32%; border-radius: 20px; } .phone img { border-radius: 15px; } }
+
+/* dark menu bar, every page */
+:root { --night: #131B26; }
+.nav { background: var(--night); backdrop-filter: none; border-bottom-color: rgba(255,255,255,.1); }
+.nav .logo { color: var(--white); }
+.nav .logo span { color: #E0A548; }
+.nav .logo-mark rect { fill: #2B394A; }
+.nav .logo-mark path { stroke: #E0A548; }
+.nav-links a { color: #C3CDDA; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-links .btn.primary { background: transparent; border-color: rgba(255,255,255,.35); }
+.nav-links .btn.primary:hover { background: transparent; border-color: var(--white); }
+.nav-toggle { color: var(--white); border-color: rgba(255,255,255,.35); }
+@media (max-width: 760px) { .nav-links { background: var(--night); border-bottom-color: rgba(255,255,255,.12); } }
