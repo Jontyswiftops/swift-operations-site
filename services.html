@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services | Swift Operations</title>
-<meta name="description" content="Business systems built for Australian businesses: quote to invoice, jobs and bookings, client portals, CRM, automations and dashboards. One fixed price, quoted after a free consultation.">
+<title>Enquiry follow-up, websites and systems | Swift Operations</title>
+<meta name="description" content="Enquiry follow-up, websites and custom systems for Australian businesses. Follow-up is a subscription with no lock-in contract. Builds are a fixed price, agreed before we start.">
 <link rel="canonical" href="https://www.swiftoperations.com.au/services">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Swift Operations">
-<meta property="og:title" content="Services | Swift Operations">
-<meta property="og:description" content="Business systems built for Australian businesses: quote to invoice, jobs and bookings, client portals, CRM, automations and dashboards. One fixed price, quoted after a free consultation.">
+<meta property="og:title" content="Enquiry follow-up, websites and systems | Swift Operations">
+<meta property="og:description" content="Enquiry follow-up, websites and custom systems for Australian businesses. Follow-up is a subscription with no lock-in contract. Builds are a fixed price, agreed before we start.">
 <meta property="og:url" content="https://www.swiftoperations.com.au/services">
 <meta property="og:image" content="https://www.swiftoperations.com.au/brand/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,18 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261228a">
-<style>
-.reel-row { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: center; }
-.reel { margin: 0; }
-.reel video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); background: #F1EEE6; }
-.reel figcaption { font-size: 13px; color: var(--text-dim); margin-top: 10px; text-align: center; }
-.reel-list { list-style: none; margin-top: 16px; }
-.reel-list li { position: relative; padding-left: 26px; margin-bottom: 10px; color: var(--text); }
-.reel-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-@media (max-width: 860px) { .reel-row { grid-template-columns: 1fr; gap: 28px; } .reel { max-width: 380px; margin: 0 auto; } }
-</style>
+<link rel="stylesheet" href="home.css?v=6">
+<link rel="stylesheet" href="services.css?v=1">
 </head>
-<body>
+<body class="sv">
 <nav class="nav"><div class="wrap nav-inner">
   <a class="logo" href="/"><svg class="logo-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F2A37"/><path d="M20 14 L44 32 L20 50" fill="none" stroke="#B7791F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swift <span>Operations</span></a>
   <button class="nav-toggle" aria-label="Menu">Menu</button>
@@ -42,105 +34,141 @@
   </div>
 </div></nav>
 
-<header class="hero" style="padding-bottom:40px"><div class="wrap">
-  <div class="eyebrow">Services</div>
-  <h1>Systems built around how you work</h1>
-  <p class="lead">We design and build the system your business runs on, in the tools you already pay for or from scratch. You get one fixed price, a clear scope, and a system that is yours at the end.</p>
+<div class="top"><canvas class="bg" aria-hidden="true"></canvas>
+<header class="hero"><div class="wrap"><div class="hero-text">
+  <h1><span>What do you want</span> <em>sorted first?</em></h1>
+  <p class="lead">Your enquiries, your website or the admin. Pick the one that sounds like you and see where we would start.</p>
+</div>
+<div class="flow-wrap wide">
+<div class="flow pick">
+  <div class="flow-body">
+    <div class="flow-top"><p>Which one sounds like you?</p>
+      <div class="picks">
+        <button type="button" aria-pressed="true">Enquiries slip through</button>
+        <button type="button" aria-pressed="false">Our website isn&rsquo;t helping</button>
+        <button type="button" aria-pressed="false">Admin eats our evenings</button>
+        <button type="button" aria-pressed="false">Not sure yet</button>
+      </div>
+    </div>
+    <div class="answers" aria-live="polite">
+      <div class="answer on"><span class="chip wait">Subscription, no lock-in</span><h2>Enquiry follow-up</h2>
+        <ul class="ticks"><li>Everyone gets a reply straight away</li><li>A few polite check-ins, so nobody is forgotten</li><li>An alert when someone is ready to talk</li></ul>
+        <a class="btn primary" href="#follow-up">See follow-up</a></div>
+      <div class="answer"><span class="chip wait">Fixed price</span><h2>A website that is easy to find and use</h2>
+        <ul class="ticks"><li>A clear page for each thing you do</li><li>Set up so Google can understand it</li><li>A simple way to enquire or book</li></ul>
+        <a class="btn primary" href="#websites">See websites</a></div>
+      <div class="answer"><span class="chip wait">Fixed price</span><h2>A system for the busywork</h2>
+        <ul class="ticks"><li>Quotes, jobs and invoices linked up</li><li>Reminders that send themselves</li><li>Fits around the software you keep</li></ul>
+        <a class="btn primary" href="#systems">See systems</a></div>
+      <div class="answer"><span class="chip good">Free</span><h2>A free consultation</h2>
+        <ul class="ticks"><li>We look at how you work now</li><li>We tell you what we would fix first</li><li>If you don&rsquo;t need us, we will say so</li></ul>
+        <a class="btn primary" href="/audit">Book a free consultation</a></div>
+    </div>
+  </div>
+</div>
+</div>
 </div></header>
 
-<section class="band"><div class="wrap">
-  <div class="eyebrow">What we build</div>
-  <h2>The kinds of systems we build</h2>
-  <div class="grid grid-3" style="margin-top:24px">
-    <div class="card"><span class="num">01</span><h3>Quote to invoice</h3><p>Online quote requests, quote templates that fill themselves in, approved jobs that become invoices in Xero or MYOB, and reminders on unpaid invoices.</p></div>
-    <div class="card"><span class="num">02</span><h3>Jobs and bookings</h3><p>A job board or booking system with status, who is on it, and what is next, so the whole team sees the same thing.</p></div>
-    <div class="card"><span class="num">03</span><h3>Client portals</h3><p>A login for your clients: send requests, upload files, approve work and see progress, on your own domain.</p></div>
-    <div class="card"><span class="num">04</span><h3>CRM setup and clean-up</h3><p>Leads from your website, socials and phone in one place, with follow-ups that happen on time and records you can trust.</p></div>
-    <div class="card"><span class="num">05</span><h3>Automation between your tools</h3><p>Forms, calendars, accounting, email and spreadsheets connected, so nothing is keyed in twice.</p></div>
-    <div class="card"><span class="num">06</span><h3>Dashboards and reporting</h3><p>Revenue, jobs, what is owed and what is coming, on one page that keeps itself up to date.</p></div>
-    <div class="card"><span class="num">07</span><h3>Data clean-up and moving systems</h3><p>Messy spreadsheets and old software moved into the new system, cleaned up, with nothing lost along the way.</p></div>
-    <div class="card"><span class="num">08</span><h3>Documents and filing</h3><p>Documents that land in the right folder automatically, named properly, so anyone can find anything in seconds.</p></div>
-    <div class="card"><span class="num">09</span><h3>From scratch</h3><p>When nothing off the shelf fits, a system built for your business, owned by you, with no per-user subscription.</p></div>
+<section class="stats cost" id="pricing"><div class="wrap">
+  <h2>You know the cost before you start</h2>
+  <div class="stats-grid">
+    <div class="stat"><div class="fig">No lock-in</div><p>Follow-up is a subscription, paid weekly or monthly.</p></div>
+    <div class="stat"><div class="fig">Fixed price</div><p>Websites and systems are quoted in writing first.</p></div>
+    <div class="stat"><div class="fig">Never hourly</div><p>No running clock and no surprise invoices.</p></div>
   </div>
 </div></section>
+</div>
 
-<section id="example" style="padding-bottom:24px"><div class="wrap reel-row">
+<section id="follow-up"><div class="wrap duo">
   <div>
-    <div class="eyebrow">See it in action</div>
-    <h2>Quote to paid, without the late nights</h2>
-    <p class="lead">Here is what a quote to invoice system looks like once it is set up.</p>
-    <ul class="reel-list">
-      <li>Build the quote on site in a few taps and send it before you leave.</li>
-      <li>Your customer accepts it from their phone.</li>
-      <li>The job is booked, the invoice goes out and the payment comes in.</li>
+    <h2>Enquiry follow-up</h2>
+    <p class="lead">People often contact more than one business. We help you be the one that gets back to them.</p>
+    <ul class="plain">
+      <li>Replies go out day and night, in your business name</li>
+      <li>Check-ins go out during your hours and stop when the person replies</li>
+      <li>One list shows who enquired and where each one is up to</li>
+      <li>Works with the website and software you already have</li>
     </ul>
-    <p style="margin-top:22px"><a class="btn primary" href="/audit">Book a free consultation</a></p>
+    <a class="btn amber" href="/enquiry-follow-up">See how follow-up works</a>
   </div>
-  <figure class="reel">
-    <video id="reel-quote" muted loop playsinline preload="none" width="720" height="900" poster="/img/reels/quote-to-paid.jpg" data-src="/img/reels/quote-to-paid.mp4" aria-label="Short animation: a quote is built on a phone, sent, accepted by the customer, then booked, invoiced and paid."></video>
-    <figcaption>Example of a quoting setup. Coastline Plumbing is a made-up business.</figcaption>
-  </figure>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <div class="eyebrow">How a project runs</div>
-  <h2>From first chat to handover</h2>
-  <div class="grid grid-2" style="margin-top:20px">
-    <div class="card"><h3>1. Consultation and proposal</h3><p>A free consultation to understand how you work. Then a written proposal: exactly what we will build, what is not included, the timeline, and one fixed price. You accept it with one click.</p></div>
-    <div class="card"><h3>2. Book in the build</h3><p>Accept the proposal and we book in the build. We keep you updated as it comes together, and let you know anything we need from you.</p></div>
-    <div class="card"><h3>3. Build and review</h3><p>We build it in your systems, then walk you through it. Changes within the agreed scope are part of the price. Anything outside it we quote before doing.</p></div>
-    <div class="card"><h3>4. Sign off and handover</h3><p>When you are happy, you sign off and the system is yours. We stay on hand after handover to make sure it keeps running smoothly.</p></div>
+  <div class="chat rise">
+    <div class="chat-top"><b>New enquiry</b><span>Example</span></div>
+    <div class="chat-body">
+      <p class="msg in c1">Hi, do you have any time next week for a new gate?</p><p class="msg-time c1">Priya, 8:14pm</p>
+      <p class="msg out c2">Hi Priya, thanks for getting in touch. We have your enquiry. When is a good time to call?</p><p class="msg-time r c2">Sent automatically, 8:14pm</p>
+      <p class="msg in c3">Tomorrow morning is good</p><p class="msg-time c3">Priya, 8:20pm</p>
+      <div class="alert c4"><b>Priya is ready for a call</b>Tomorrow morning, about a new gate.</div>
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="pricing"><div class="wrap">
-  <div class="eyebrow">Pricing</div>
-  <h2>Fixed price, never hourly</h2>
-  <p class="lead" style="max-width:720px">Every business is different, so there are no packages or price lists. We start with a free consultation, then give you one fixed price for exactly what you need, agreed in writing before any work starts.</p>
-  <div class="grid grid-2" style="margin-top:22px">
-    <div class="card"><h3>How we price</h3><ul>
-      <li>A free consultation first, so we understand how you work and what you actually need.</li>
-      <li>One fixed price for a defined result, in writing, with no surprises later.</li>
-      <li>Talk it through with us before you commit to anything.</li>
-      <li>We stay on hand after handover to make sure everything keeps running smoothly.</li>
-    </ul></div>
-    <div class="card"><h3>The rules</h3><ul>
-      <li>The proposal sets the scope. Changes inside it are included; anything outside it is quoted first.</li>
-      <li>Nothing is charged by the hour.</li>
-      <li>Your tools, your accounts. Everything we build lives in your systems and stays yours.</li>
-      <li>We take a backup before any bulk change, and every change is written down in plain English.</li>
-    </ul></div>
+<section class="month" id="websites"><div class="wrap duo flip">
+  <div>
+    <h2>Websites</h2>
+    <p class="lead">Built so people can find you, see what you do and get in touch without hunting for it.</p>
+    <ul class="plain">
+      <li>A clear page for each thing you do, set up so Google can understand it</li>
+      <li>An enquiry form or online booking, with follow-up ready to go</li>
+      <li>Quick and easy to use on a phone</li>
+      <li>Your website, on your own accounts, yours to keep</li>
+    </ul>
+    <a class="btn amber" href="/work/">See websites we have built</a>
+  </div>
+  <a class="sites" href="/work/" aria-label="See websites we have built">
+    <span class="site s1"><img src="/work/img/tahlia-home.jpg" width="1280" height="860" alt="The Tahlia McNamara psychology website" loading="lazy"></span>
+    <span class="site s2"><img src="/work/img/gattera-home.png" width="1280" height="860" alt="The Gattera Electrical website" loading="lazy"></span>
+    <span class="site s3"><img src="/work/img/kidd-home.jpg" width="1280" height="860" alt="The Kidd Motorcycles website" loading="lazy"></span>
+  </a>
+</div></section>
+
+<section id="systems"><div class="wrap">
+  <h2>Systems for the busywork</h2>
+  <p class="lead">Once enquiries are sorted, we take on the admin behind them. Keep the software that works, and we fix the gaps.</p>
+  <div class="sys">
+    <figure class="reel">
+      <video id="reel-quote" muted loop playsinline preload="none" width="720" height="900" poster="/img/reels/quote-to-paid.jpg" data-src="/img/reels/quote-to-paid.mp4" aria-label="Short animation: a quote is built on a phone, sent, accepted by the customer, then booked, invoiced and paid."></video>
+      <figcaption>Example. Coastline Plumbing is a made-up business.</figcaption>
+    </figure>
+    <div class="sys-list">
+      <div class="build-item on"><h3><button type="button" aria-expanded="true">Quotes, jobs and invoices</button></h3><p>Online quote requests, approved jobs that turn into invoices in Xero or MYOB, and reminders on anything unpaid.</p></div>
+      <div class="build-item"><h3><button type="button" aria-expanded="false">Bookings and job boards</button></h3><p>What is booked, who is on it and what is next, so the whole team sees the same thing.</p></div>
+      <div class="build-item"><h3><button type="button" aria-expanded="false">Client portals</button></h3><p>A login for your clients to send requests, upload files, approve work and see progress.</p></div>
+      <div class="build-item"><h3><button type="button" aria-expanded="false">CRM setup and clean-up</button></h3><p>Customers and enquiries in one place, with records you can trust.</p></div>
+      <div class="build-item"><h3><button type="button" aria-expanded="false">Connecting the tools you have</button></h3><p>Forms, calendars, accounting, email and spreadsheets linked up, so nothing is typed in twice.</p></div>
+      <div class="build-item"><h3><button type="button" aria-expanded="false">Reports, files and moving data</button></h3><p>One page that shows what is owed and what is coming, documents filed for you, and old spreadsheets moved across with nothing lost.</p></div>
+      <p class="scratch">Nothing off the shelf fits? We can build it from scratch.</p>
+    </div>
   </div>
 </div></section>
 
-<section class="tight"><div class="wrap" style="text-align:center">
+<section class="band" id="how"><div class="wrap">
+  <h2>From first chat to up and running</h2>
+  <div class="path four">
+    <div class="path-step"><i>1</i><h3>Free consultation</h3><p>We look at how you work and what you already use. No cost, no pressure.</p></div>
+    <div class="path-step"><i>2</i><h3>Written proposal</h3><p>What you get, what is not included, how long it takes and what it costs.</p></div>
+    <div class="path-step"><i>3</i><h3>We set it up</h3><p>You see it as it comes together and approve it before customers do.</p></div>
+    <div class="path-step"><i>4</i><h3>We stay on hand</h3><p>We walk you through it and keep things running smoothly after.</p></div>
+  </div>
+  <div class="know">
+    <p><b>Your accounts, your data.</b> Websites and systems live in your own accounts, and your data is always yours.</p>
+    <p><b>No surprise extras.</b> Anything outside the proposal is quoted before we do it.</p>
+    <p><b>Nothing lost.</b> We take a backup before any big change to your data.</p>
+  </div>
+</div></section>
+
+<section class="finish"><canvas class="bg" aria-hidden="true"></canvas><div class="wrap">
   <h2>Not sure what you need?</h2>
-  <p class="lead">Start with the free consultation. We will tell you honestly what we would build, or whether you need anything at all.</p>
-  <p style="margin-top:22px"><a class="btn primary" href="/audit">Book a free consultation</a></p>
+  <p class="lead">Start with the free consultation. We will tell you honestly what we would do first, or if you need anything at all.</p>
+  <a class="btn amber" href="/audit">Book a free consultation</a>
+  <p class="where">Queensland-based, working with businesses Australia-wide.</p>
 </div></section>
 
 <footer><div class="wrap foot-inner">
   <div><strong style="color:var(--white)">Swift Operations</strong><br>ABN 65 805 531 455<br><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></div>
-  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
+  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a><a href="https://www.instagram.com/swiftoperationsau/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
 </div></footer>
 <script src="site.js"></script>
-<script>
-/* The example video loads only when scrolled into view, plays muted on a loop, and pauses when off screen.
-   People who have asked their device for less motion get a still image with play controls instead. */
-(function () {
-  var v = document.getElementById('reel-quote');
-  if (!v) return;
-  var load = function () { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); };
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    v.controls = true; v.addEventListener('play', load); v.addEventListener('click', load); load(); return;
-  }
-  new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) { load(); var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
-      else v.pause();
-    });
-  }, { threshold: 0.35 }).observe(v);
-})();
-</script>
+<script src="services.js?v=1"></script>
+<script src="flow.js?v=3"></script>
 </body>
 </html>
