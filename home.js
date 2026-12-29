@@ -5,61 +5,29 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var all = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  /* hero: one example from enquiry to finished, for the type of business picked */
+  /* hero: one enquiry from the website form to booked, for the type of business picked */
   var kinds = {
-    trades: { steps: ['Enquiry', 'Quote', 'Booking', 'Paid'], name: 'Sam', day: 3,
-      ask: 'Hi, can I get a quote to fix some boards on my deck? Sam', reply: 'Thanks Sam, we have your request. A couple of quick questions so we can quote it properly.',
-      one: ['Quote for Sam', 'Approved by Sam', 'Replace damaged boards', 'Sand and oil the deck', 'Take the old timber away', 'Quote sent', 'Opened'],
-      week: 'Sam gets a confirmation now and a reminder the day before.',
-      end: ['Invoice for Sam', ['Job marked finished', 'Thu 2:10pm'], ['Invoice sent', 'Thu 2:10pm'], ['Payment received', 'Paid'], ['Filed for your accountant', 'Done']],
-      you: ['Nothing. The reply goes out straight away, even after hours.', 'Check the quote and tap send.', 'Nothing. The job lands in your calendar.', 'Do the job. The paperwork follows it.'],
-      real: ['/work/gattera-electrical', 'Gattera Electrical'] },
-    workshop: { steps: ['Enquiry', 'Quote', 'Drop-off', 'Paid'], name: 'Mia', day: 1,
-      ask: 'Hi, my bike is due for a service. Any room next week? Mia', reply: "Thanks Mia, yes. Tell us the model and anything you've noticed, and we'll send you a quote.",
-      one: ['Quote for Mia', 'Approved by Mia', 'Full service', 'New front tyre', 'Brake check', 'Quote sent', 'Opened'],
-      week: 'Mia picks a drop-off day and gets a reminder the day before.',
-      end: ["Mia's bike", ['Job marked finished', 'Tue 3:30pm'], ['Ready to collect message', 'Sent'], ['Invoice sent', 'Tue 3:30pm'], ['Payment received', 'Paid']],
-      you: ['Nothing. The reply goes out straight away, even after hours.', 'Check the quote and tap send.', 'Nothing. The drop-off lands in your calendar.', 'Fix the bike. The messages and invoice follow.'],
-      real: ['/work/kidd-motorcycles', 'Kidd Motorcycles'] },
-    clinic: { steps: ['Enquiry', 'Forms', 'Visit', 'Paid'], name: 'Alex', day: 2,
-      ask: 'Hi, are you taking new clients? After work suits me best. Alex', reply: 'Hi Alex, yes we are. Here is a short form to get you started, then you can pick a time.',
-      one: ['New client: Alex', 'All returned', 'Contact details', 'Consent form', 'Reason for visit', 'Forms sent', 'Opened'],
-      week: 'Alex gets a confirmation now and a reminder the day before.',
-      end: ["Alex's visit", ['Visit finished', 'Wed 5:50pm'], ['Payment received', 'Paid'], ['Receipt sent', 'Done'], ['Next visit offered', 'Sent']],
-      you: ['Nothing. The reply goes out straight away, even after hours.', 'Nothing. The forms go out and come back on their own.', 'Nothing. The visit lands in your calendar.', 'See your client. The admin follows.'],
-      real: ['/work/tahlia-mcnamara', 'Tahlia McNamara'] },
-    training: { steps: ['Enquiry', 'Follow-up', 'Call', 'Enrolled'], name: 'Ben', day: 3,
-      ask: 'Hi, when does the next course start? Can I study at night? Ben', reply: "Thanks Ben, here is the course guide with the next dates. When's a good time to call you?",
-      one: ['Following up Ben', 'Ben replied', 'Course guide sent', 'Reminder sent on day 2', 'Reminder sent on day 5', 'Call time picked', 'Thursday'],
-      week: 'Ben gets a confirmation now and a reminder the day before.',
-      end: ['Enrolment for Ben', ['Call finished', 'Thu 11:20am'], ['Enrolment form', 'Sent'], ['Form returned', 'Done'], ['Welcome email', 'Sent']],
-      you: ['Nothing. The reply goes out straight away, even after hours.', 'Nothing. Reminders go out until there is an answer.', 'Nothing. The call lands in your calendar.', 'Make the call. The paperwork follows it.'],
-      real: ['/work/training-provider', 'a training provider'] }
+    trades: { last: 'Booked', name: 'Sam', day: 3, need: 'A quote to fix some boards on my deck', reply: 'Thanks Sam, we have your request. When is a good time to call?', real: ['/work/gattera-electrical', 'Gattera Electrical'] },
+    workshop: { last: 'Booked', name: 'Mia', day: 1, need: 'A service for my bike, next week if you can', reply: 'Thanks Mia, we have your request. Which model is it, and when is a good time to call?', real: ['/work/kidd-motorcycles', 'Kidd Motorcycles'] },
+    clinic: { last: 'Booked', name: 'Alex', day: 2, need: 'A first appointment, after work if possible', reply: 'Hi Alex, thanks for getting in touch. What days suit you best after work?', real: ['/work/tahlia-mcnamara', 'Tahlia McNamara'] },
+    training: { last: 'Call booked', name: 'Ben', day: 3, need: 'When does the next course start?', reply: "Thanks Ben, we have your question. When's a good time to call and go through the dates?", real: ['/work/training-provider', 'a training provider'] }
   };
+  var part = ['Nothing. Your website takes enquiries day and night.', 'Nothing. The reply goes out straight away, even after hours.', 'Nothing. It checks in for you, and stops when they reply.', 'Make the call and lock it in.'];
   var flow = document.querySelector('.flow');
   if (flow) {
     var steps = all('.flow-step', flow), scenes = all('.scene', flow), line = flow.querySelector('.flow-line');
     var you = flow.querySelector('.flow-you p'), pause = flow.querySelector('.flow-pause'), real = document.querySelector('.flow-real');
     var picks = all('.picks button', flow), kind = kinds.trades, at = 0, timer = null, playing = !calm, inView = true;
-    var good = /^(Paid|Done|Sent)$/;
-    var text = function (el, t) { el.textContent = t; };
+      var text = function (el, t) { el.textContent = t; };
     var load = function (k) {
       kind = kinds[k];
       picks.forEach(function (p) { p.setAttribute('aria-pressed', String(p.dataset.kind === k)); });
-      steps.forEach(function (s, i) { text(s.querySelector('span'), kind.steps[i]); });
-      var m = scenes[0].querySelectorAll('.msg'); text(m[0], kind.ask); text(m[1], kind.reply);
-      var o = kind.one, li = scenes[1].querySelectorAll('li');
-      scenes[1].querySelector('.scene-title').firstChild.nodeValue = o[0] + ' ';
-      text(scenes[1].querySelector('.scene-title .chip'), o[1]);
-      for (var i = 0; i < 3; i++) text(li[i], o[i + 2]);
-      text(li[3].children[0], o[5]); text(li[3].children[1], o[6]);
-      var nw = scenes[2].querySelector('.new'); text(nw, kind.name); scenes[2].querySelectorAll('.day')[kind.day].appendChild(nw);
-      text(scenes[2].querySelector('p'), kind.week);
-      text(scenes[3].querySelector('.scene-title'), kind.end[0]);
-      Array.prototype.forEach.call(scenes[3].querySelectorAll('li'), function (el, n) {
-        var r = kind.end[n + 1], c = el.querySelector('.chip');
-        el.firstChild.nodeValue = r[0] + ' '; text(c, r[1]); c.className = 'chip' + (good.test(r[1]) ? ' good' : '');
-      });
+      text(steps[3].querySelector('span'), kind.last);
+      var f = scenes[0].querySelectorAll('.mini p'); text(f[0], kind.name); text(f[1], kind.need);
+      var m = scenes[1].querySelectorAll('p'); text(m[0], kind.need); text(m[1], kind.name + ', 7:42pm'); text(m[2], kind.reply);
+      var title = scenes[2].querySelector('.scene-title'); title.firstChild.nodeValue = 'Following up ' + kind.name + ' '; text(title.querySelector('.chip'), kind.name + ' replied');
+      var nw = scenes[3].querySelector('.new'); text(nw, kind.name); scenes[3].querySelectorAll('.day')[kind.day].appendChild(nw);
+      text(scenes[3].querySelector('p'), kind.name + ' is booked in, from an enquiry that came in after hours.');
       real.setAttribute('href', real.dataset.base ? real.dataset.base + kind.real[0] : kind.real[0]); text(real, 'See a real one: ' + kind.real[1]);
     };
     var show = function (n) {
@@ -70,7 +38,7 @@
       });
       scenes.forEach(function (s, i) { s.classList.toggle('on', i === n); });
       line.style.transform = 'scaleX(' + n / (steps.length - 1) + ')';
-      text(you, kind.you[n]);
+      text(you, part[n]);
     };
     var tick = function () {
       clearTimeout(timer);
@@ -97,11 +65,11 @@
   if (go) {
     var chip = document.getElementById('job-chip'), note = document.getElementById('job-note'), j = 0;
     var stages = [
-      ['Quote ready', 'wait', 'Send the quote', "Tap the button to move Sam's job along."],
-      ['Quote sent', 'wait', 'Sam approves it', 'The quote is with Sam. If there is no answer, a follow-up goes out.'],
-      ['Booked Thu', '', 'Mark it finished', 'Approved. The job is in the calendar and Sam has a confirmation.'],
-      ['Invoice sent', 'wait', 'Sam pays', 'The invoice went out by itself, with a reminder if it runs late.'],
-      ['Paid', 'good', 'Start again', 'Paid and filed. Nothing to chase.']
+      ['New, 7:42pm', 'wait', 'See the reply', 'Sam enquired after hours. Tap the button to see what happens.'],
+      ['Answered 7:42pm', '', 'Two days later', 'Sam heard back straight away. No answer yet, so a check-in is lined up.'],
+      ['Checked in', '', 'Sam replies', 'A short, polite check-in went out in your business name.'],
+      ['Ready for your call', 'good', 'Call Sam', 'Sam replied, so the check-ins stopped. You get an alert with the details.'],
+      ['Booked Thu', 'good', 'Start again', 'Booked in. All you did was make the call.']
     ];
     go.addEventListener('click', function () {
       j = (j + 1) % stages.length;
@@ -114,15 +82,15 @@
   slots.forEach(function (s) {
     s.addEventListener('click', function () {
       slots.forEach(function (x) { if (!x.disabled) x.setAttribute('aria-pressed', String(x === s)); });
-      document.getElementById('slot-note').innerHTML = '<b style="color:var(--navy)">Booked for ' + s.dataset.when + '.</b> The customer gets a confirmation now and a reminder the day before, and it is already in your calendar.';
+      document.getElementById('slot-note').innerHTML = '<span class="msg in">' + s.dataset.when + '</span><span class="msg out">Thanks, we have your request. When is a good time to call?</span>They hear back straight away, and you know what they need before you pick up the phone.';
     });
   });
 
   var lists = {
-    enquiries: [['Priya', 'Asked about a new gate', 'New'], ['Leo', 'Wants a call after 3pm', 'New'], ['Hannah', 'Sent photos of the fence', 'New']],
-    quotes: [['Sam', 'Deck repair, sent Monday', 'Follow-up tomorrow'], ['Omar', 'Pergola, sent today', 'Waiting']],
-    jobs: [['Tue 9:00am', 'Fence panels, Leo', 'Booked'], ['Wed 1:30pm', 'Gate motor, Priya', 'Booked'], ['Thu 8:30am', 'Deck repair, Sam', 'Booked']],
-    overdue: [['Grace', 'Shed door, 4 days late', 'Reminder sent']]
+    accounting: [['Your invoices', 'Stay right where they are', 'Keep it'], ['Enquiries before the invoice', 'Nothing keeps track of these yet', 'We fix this'], ['Customer details', 'Typed in more than once', 'We fix this']],
+    jobs: [['Quotes and job cards', 'Your team already knows how to use it', 'Keep it'], ['Website enquiries', 'Never make it into the job software', 'We fix this'], ['Quotes that go quiet', 'Nobody has time to chase them', 'We fix this']],
+    calendar: [['Your calendar', 'Works fine, everyone checks it', 'Keep it'], ['Booking a time', 'Takes four messages back and forth', 'We fix this'], ['Reminders', 'Sent by hand, when you remember', 'We fix this']],
+    sheet: [['What is in it', 'Moved across, nothing lost', 'Keep it'], ['Who needs a reply', 'Only you know, and it is in your head', 'We fix this'], ['Three versions of it', 'Swapped for one list everyone can see', 'We fix this']]
   };
   var tiles = all('.tile');
   var fill = function (key) {
@@ -130,7 +98,7 @@
     ul.textContent = '';
     lists[key].forEach(function (r) {
       var li = document.createElement('li'), d = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small'), c = document.createElement('span');
-      b.textContent = r[0]; sm.textContent = r[1]; c.textContent = r[2]; c.className = 'chip';
+      b.textContent = r[0]; sm.textContent = r[1]; c.textContent = r[2]; c.className = 'chip ' + (r[2] === 'Keep it' ? 'good' : 'wait');
       d.appendChild(b); d.appendChild(sm); li.appendChild(d); li.appendChild(c); ul.appendChild(li);
     });
   };
