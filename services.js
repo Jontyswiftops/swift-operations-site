@@ -38,3 +38,12 @@
     });
   }, { threshold: 0.35 }).observe(v);
 })();
+/* Links such as /services#own: line the section up again once fonts and images have settled,
+   unless the visitor has already started scrolling. */
+(function () {
+  var t = /^#[\w-]+$/.test(location.hash) && document.querySelector(location.hash), moved = false;
+  if (!t) return;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+  var align = function () { if (!moved) t.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  addEventListener('load', function () { (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { align(); setTimeout(align, 400); }); });
+})();
