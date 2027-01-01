@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261228a">
+<link rel="stylesheet" href="/styles.css?v=20270101b">
 <style>
   .form-wrap { max-width: 640px; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
@@ -51,9 +51,10 @@
         <textarea name="notes" rows="4" maxlength="3000" placeholder="Optional"></textarea>
       </label>
       <label class="hp" aria-hidden="true">Website<input name="hp" tabindex="-1" autocomplete="off"></label>
+      <p class="need" id="need" role="alert" hidden>Please check the fields marked in red.</p>
       <button class="btn primary" type="submit" id="submitBtn" style="width:100%;margin-top:6px">Send it through</button>
-      <div class="notice" id="err" hidden style="border-color:#F87171">Something went wrong. Email us at <a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a> and we will sort it.</div>
-      <p class="hint" style="margin-top:14px">Your details are only used to reply to you. <a href="/privacy">Privacy policy</a>.</p>
+      <div class="notice" id="err" role="alert" hidden style="border-color:#F87171">Something went wrong. Email us at <a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a> and we will sort it.</div>
+      <p class="hint" style="margin-top:14px">We use your details to respond to your enquiry. <a href="/privacy">Privacy policy</a>.</p>
     </form>
     <div class="success" id="successMsg">
       <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -66,9 +67,9 @@
 
 <footer><div class="wrap foot-inner">
   <div><strong style="color:var(--white)">Swift Operations</strong><br>ABN 65 805 531 455<br><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></div>
-  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a></div>
+  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="https://www.instagram.com/swiftoperationsau/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
 </div></footer>
-<script src="/site.js"></script>
+<script src="/site.js?v=2"></script>
 <script>
 (function () {
   var FORM_URL = 'https://swiftops-engine.swiftops.workers.dev/api/in/26cf08b45e5b39638a56dc7e'; // the Swift Operations lead desk
@@ -77,10 +78,11 @@
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var required = form.querySelectorAll('[required]'), ok = true;
-    required.forEach(function (el) { if (!el.value.trim()) { ok = false; el.style.borderColor = '#F87171'; } else el.style.borderColor = ''; });
+    required.forEach(function (el) { if (!el.value.trim()) { ok = false; el.setAttribute('aria-invalid', 'true'); } else el.removeAttribute('aria-invalid'); });
     var email = form.querySelector('[name="email"]');
-    if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { ok = false; email.style.borderColor = '#F87171'; }
-    if (!ok) return;
+    if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { ok = false; email.setAttribute('aria-invalid', 'true'); }
+    document.getElementById('need').hidden = ok;
+    if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
     btn.disabled = true; btn.textContent = 'Sending...';
     var v = function (k) { var el = form.querySelector('[name="' + k + '"]'); return el ? el.value.trim() : ''; };
     var data = { name: v('name'), email: v('email'), phone: v('phone'), call_time: v('call_time'), topic: v('after'), message: v('notes'), source: 'VC Education form', ref: REF, website: v('hp'), 'What their business does': v('trade') };

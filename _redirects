@@ -7,3 +7,6 @@
 /audit/ /audit 301
 /start /audit?src=email 302
 /start/:code /audit?src=:code 302
+/README.md / 302
+/terms-and-conditions /terms 301
+/insights/why-most-businesses-only-use-20-percent-of-their-software /insights/why-so-many-businesses-only-use-part-of-their-software 301

@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261228a">
+<link rel="stylesheet" href="styles.css?v=20270101b">
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-inner">
@@ -49,21 +49,22 @@
       <label>What do you need help with?<textarea name="description" rows="5" required maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="hp" tabindex="-1" autocomplete="off"></label>
       <button class="btn primary" type="submit" id="sendBtn">Send message</button>
+      <p class="form-note">We use your details to respond to your enquiry. <a href="/privacy">Privacy policy</a>.</p>
       <div class="notice" id="ok" hidden>Thanks, we have your message. We will be in touch shortly.</div>
-      <div class="notice" id="err" hidden style="border-color:#F87171">Something went wrong. Email us at <a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a>.</div>
+      <div class="notice" id="err" role="alert" hidden style="border-color:#F87171">Something went wrong. Email us at <a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a>.</div>
     </form>
   </div>
   <div>
     <div class="card" style="margin-bottom:16px"><h3>Email</h3><p><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></p></div>
-    <div class="card" style="margin-bottom:16px"><h3>Hours</h3><p>Monday to Friday, 8am to 5pm AEST. Everything runs online.</p></div>
+    <div class="card" style="margin-bottom:16px"><h3>When to reach us</h3><p>Send a message any time and we will reply as soon as we can. Calls are by arrangement, including after 5pm.</p></div>
   </div>
 </div></section>
 
 <footer><div class="wrap foot-inner">
   <div><strong style="color:var(--white)">Swift Operations</strong><br>ABN 65 805 531 455<br><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></div>
-  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
+  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="https://www.instagram.com/swiftoperationsau/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
 </div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 <script>
 (function () {
   var FORM_URL = 'https://swiftops-engine.swiftops.workers.dev/api/in/26cf08b45e5b39638a56dc7e'; // the Swift Operations lead desk

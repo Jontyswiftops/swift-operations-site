@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wedding websites and personal projects | Swift Operations</title>
-<meta name="description" content="Wedding websites with online RSVP, digital invitations, budget planners and anniversary slideshows, designed and built for you by a real person in Australia.">
+<meta name="description" content="Wedding websites with online RSVP, digital invitations, budget planners and anniversary slideshows, designed around your day, with a real person you can talk to.">
 <link rel="canonical" href="https://www.swiftoperations.com.au/weddings">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Swift Operations">
@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261228a">
+<link rel="stylesheet" href="/styles.css?v=20270101b">
 <style>
   .wed-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
   .wed-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
@@ -46,7 +46,7 @@
   <div>
     <div class="eyebrow">Weddings and personal projects</div>
     <h1>A wedding website, made for your day</h1>
-    <p class="lead">Your story, the details and online RSVP, all on one beautiful page your guests can open on their phones. Designed and built for you by a real person, not a template you have to wrestle with.</p>
+    <p class="lead">Your story, the details and online RSVP, all on one beautiful page your guests can open on their phones. Designed around your day, with a real person you can talk to, not a template you have to wrestle with.</p>
     <div class="hero-actions" style="margin-top:24px">
       <a class="btn primary" href="/demo/wedding">See the live demo</a>
       <a class="btn" href="#enquire">Ask about your project</a>
@@ -92,14 +92,14 @@
   <div class="grid grid-2" style="margin-top:20px">
     <div class="card"><h3>1. Tell us about it</h3><p>Send us your idea with the form below. We'll ask a few questions about your day, your style and what you need.</p></div>
     <div class="card"><h3>2. One fixed price</h3><p>We come back with exactly what we'll make and one fixed price. No surprises, nothing hourly.</p></div>
-    <div class="card"><h3>3. We make it</h3><p>Send us your photos and details and we get to work. Most wedding websites are ready within 48 hours.</p></div>
+    <div class="card"><h3>3. We make it</h3><p>Send us your photos and details and we get to work. We agree on a finish date with you before we start.</p></div>
     <div class="card"><h3>4. Review and enjoy</h3><p>You check it, we make any changes, and then it's ready to share with your guests.</p></div>
   </div>
 </div></section>
 
 <section class="tight" id="enquire"><div class="wrap" style="text-align:center">
   <h2>Tell us about your project</h2>
-  <p class="lead" style="max-width:640px;margin-inline:auto">A few details and we'll come back to you within one business day. No cost to ask.</p>
+  <p class="lead" style="max-width:640px;margin-inline:auto">A few details are all we need to get started. No cost to ask.</p>
   <form class="wed-form" id="wedForm" novalidate>
     <div class="row">
       <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
@@ -117,22 +117,24 @@
           <option>Something else</option>
         </select>
       </label>
-      <label>Date of the event (if there is one)<input name="timing" maxlength="60" placeholder="e.g. 14 March 2027"></label>
+      <label>Date of the event (if there is one)<input name="timing" maxlength="60" placeholder="e.g. 14 October 2028"></label>
     </div>
     <label>Tell us a bit more<textarea name="description" rows="5" required maxlength="3000" placeholder="What you have in mind, your style or colours, and anything you need it to do."></textarea></label>
     <label>Phone (optional)<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
     <label class="hp" aria-hidden="true">Website<input name="hp" tabindex="-1" autocomplete="off"></label>
-    <p id="wedErr" hidden style="color:#B42318;font-size:14px">Something went wrong. Please try again, or email info@swiftoperations.com.au.</p>
+    <p id="wedErr" role="alert" hidden style="color:#B42318;font-size:14px">Something went wrong. Please try again, or email info@swiftoperations.com.au.</p>
+    <p class="need" id="need" role="alert" hidden>Please check the fields marked in red.</p>
     <button class="btn primary" id="wedBtn" type="submit">Send it through</button>
+    <p class="form-note">We use your details to respond to your enquiry. <a href="/privacy">Privacy policy</a>.</p>
   </form>
-  <div class="wed-done card" id="wedDone"><h3>Thanks, we've got it.</h3><p>We'll be in touch within one business day.</p></div>
+  <div class="wed-done card" id="wedDone"><h3>Thanks, we've got it.</h3><p>We'll be in touch soon.</p></div>
 </div></section>
 
 <footer><div class="wrap foot-inner">
   <div><strong style="color:var(--white)">Swift Operations</strong><br>ABN 65 805 531 455<br><a href="mailto:info@swiftoperations.com.au">info@swiftoperations.com.au</a></div>
-  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy Policy</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
+  <div class="foot-links"><a href="/services">Services</a><a href="/work/">Our work</a><a href="/about">About</a><a href="/insights">Insights</a><a href="/contact">Contact</a><a href="/weddings">Weddings and personal projects</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="https://www.instagram.com/swiftoperationsau/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61588880969624" rel="noopener">Facebook</a></div>
 </div></footer>
-<script src="/site.js"></script>
+<script src="/site.js?v=2"></script>
 <script>
 (function () {
   var FORM_URL = 'https://swiftops-engine.swiftops.workers.dev/api/in/26cf08b45e5b39638a56dc7e'; // the Swift Operations lead desk
@@ -140,10 +142,11 @@
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var ok = true;
-    form.querySelectorAll('[required]').forEach(function (el) { if (!el.value.trim()) { ok = false; el.style.borderColor = '#F87171'; } else el.style.borderColor = ''; });
+    form.querySelectorAll('[required]').forEach(function (el) { if (!el.value.trim()) { ok = false; el.setAttribute('aria-invalid', 'true'); } else el.removeAttribute('aria-invalid'); });
     var email = form.querySelector('[name="email"]');
-    if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { ok = false; email.style.borderColor = '#F87171'; }
-    if (!ok) return;
+    if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { ok = false; email.setAttribute('aria-invalid', 'true'); }
+    document.getElementById('need').hidden = ok;
+    if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
     btn.disabled = true; btn.textContent = 'Sending...';
     var v = function (k) { var el = form.querySelector('[name="' + k + '"]'); return el ? el.value.trim() : ''; };
     var data = { name: v('name'), email: v('email'), phone: v('phone'), topic: v('industry'), message: v('description'), source: 'Weddings page', website: v('hp'), 'Event date': v('timing') };

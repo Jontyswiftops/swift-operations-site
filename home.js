@@ -28,7 +28,7 @@
       var title = scenes[2].querySelector('.scene-title'); title.firstChild.nodeValue = 'Following up ' + kind.name + ' '; text(title.querySelector('.chip'), kind.name + ' replied');
       var nw = scenes[3].querySelector('.new'); text(nw, kind.name); scenes[3].querySelectorAll('.day')[kind.day].appendChild(nw);
       text(scenes[3].querySelector('p'), kind.name + ' is booked in, from an enquiry that came in after hours.');
-      real.setAttribute('href', real.dataset.base ? real.dataset.base + kind.real[0] : kind.real[0]); text(real, 'See a real one: ' + kind.real[1]);
+      real.setAttribute('href', real.dataset.base ? real.dataset.base + kind.real[0] : kind.real[0]); text(real, 'See something we built: ' + kind.real[1]);
     };
     var show = function (n) {
       at = n;
@@ -90,7 +90,7 @@
     accounting: [['Your invoices', 'Stay right where they are', 'Keep it'], ['Enquiries before the invoice', 'Nothing keeps track of these yet', 'We fix this'], ['Customer details', 'Typed in more than once', 'We fix this']],
     jobs: [['Quotes and job cards', 'Your team already knows how to use it', 'Keep it'], ['Website enquiries', 'Never make it into the job software', 'We fix this'], ['Quotes that go quiet', 'Nobody has time to chase them', 'We fix this']],
     calendar: [['Your calendar', 'Works fine, everyone checks it', 'Keep it'], ['Booking a time', 'Takes four messages back and forth', 'We fix this'], ['Reminders', 'Sent by hand, when you remember', 'We fix this']],
-    sheet: [['What is in it', 'Moved across, nothing lost', 'Keep it'], ['Who needs a reply', 'Only you know, and it is in your head', 'We fix this'], ['Three versions of it', 'Swapped for one list everyone can see', 'We fix this']]
+    sheet: [['What is in it', 'Moved across and checked', 'Keep it'], ['Who needs a reply', 'Only you know, and it is in your head', 'We fix this'], ['Three versions of it', 'Swapped for one list everyone can see', 'We fix this']]
   };
   var tiles = all('.tile');
   var fill = function (key) {
